@@ -1,0 +1,9 @@
+import { Link, Outlet, useNavigate } from '@tanstack/react-router';
+import { useQueryClient } from '@tanstack/react-query';
+import { useState } from 'react';
+import { LayoutDashboard, Users, FileText, LogOut, ShieldCheck } from 'lucide-react';
+import { supabase } from '@/integrations/supabase/client';
+import { Brand } from './brand';
+export function Layout(){const navigate=useNavigate();const qc=useQueryClient();const [busy,setBusy]=useState(false);const [error,setError]=useState(''); async function logout(){setBusy(true);await qc.cancelQueries();qc.clear();const {error}=await supabase.auth.signOut();if(error){setError('Não foi possível sair. Tente novamente.');setBusy(false);return;}await navigate({to:'/auth',replace:true});}
+return <div className="app-shell"><header className="header no-print"><div className="header-inner"><Link to="/vales" className="brand-link"><Brand/><span className="header-divider"/><span className="header-title">Controle de Vales<br/><small>e Adiantamentos</small></span></Link><div className="header-right"><span className="restricted"><ShieldCheck size={15}/> Acesso restrito</span><button className="logout" onClick={logout} disabled={busy}><LogOut size={16}/>{busy?'Saindo…':'Sair'}</button></div></div></header><nav className="navigation no-print" aria-label="Navegação principal"><div className="nav-inner"><Link to="/vales" activeProps={{className:'active'}}><LayoutDashboard size={18}/> Vales e adiantamentos</Link><Link to="/funcionarios" activeProps={{className:'active'}}><Users size={18}/> Funcionários</Link><Link to="/resumo" activeProps={{className:'active'}}><FileText size={18}/> Resumo geral</Link></div></nav>{error&&<p role="alert">{error}</p>}<Outlet/><footer className="app-footer no-print"><span>Casa do Sertão</span><span>Controle interno de vales e adiantamentos</span></footer></div>;
+}

@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+- Keep the TanStack Start pipeline for Lovable and a separate Vite static entry for GitHub Pages, using TanStack hash history to support subpath refreshes without replacing the router.
+- Use Supabase Auth and authenticated RLS for internal data; save vouchers and items atomically with a security-invoker RPC, with calculations rounded per item in cents.
