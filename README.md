@@ -30,7 +30,7 @@ O projeto mantém TanStack Start para publicação no Lovable. Para GitHub Pages
 2. Em **Settings → Secrets and variables → Actions**, crie `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` com a URL pública e a chave anon/publicável do projeto que contém as tabelas e os dois usuários. Nunca utilize `service_role`.
 3. Em **Settings → Pages → Source**, escolha **GitHub Actions**.
 4. O workflow `.github/workflows/deploy.yml` executa em pushes para `main` ou manualmente por **Actions → Publicar no GitHub Pages → Run workflow**. Se a branch principal tiver outro nome, ajuste `branches`.
-5. O workflow valida as variáveis, roda os testes, gera `dist` e publica. A logo é copiada da referência CDN para o pacote estático; uma resposta não PNG interrompe o processo.
+5. O workflow valida as variáveis, roda os testes, gera `dist` e publica. A logo fornecida tem uma cópia de distribuição em `pages/casa-sertao.png`, incluída no pacote estático sem depender de acesso ao preview. No Lovable, a logo usa a referência CDN.
 6. Em um Supabase independente, configure a URL do site na autenticação para o endereço do GitHub Pages. A autenticação por senha não depende de callback OAuth.
 
 ```sh
